@@ -82,6 +82,19 @@ Weiter unten: **❓ Kernfragen**, fünf Experimente (**🔬**), **🚧 Wo die An
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/lager-aufschaukeln-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich ein Lager vor, das nach einer festen Regel nachbestellt, während die Ware erst später eintrifft. Der Verkauf geht in einem regelmäßigen **Takt** auf und ab. Je nach Länge dieses Takts schwanken die Bestellungen schwächer als der Verkauf, etwa so stark wie er oder viel stärker. Das kann auch in einem Lager geschehen, das sich nach einer einmaligen Störung wieder beruhigt.
+
+Die Demo rechnet nach, welcher Takt verstärkt wird, wie stark und ab welcher Reaktionsstärke, und was sich ändert, wenn die Regel die Ware unterwegs mitzählt. Ein Durchschnitt über alle Takte, wie ihn rein zufällige Schwankungen liefern, verrät den schlimmsten Takt nicht. Es ist ein vereinfachtes Modell mit einem Lager, in dem auch weniger als nichts bestellt werden darf.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/lager-aufschaukeln-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert der Frequenzgang", expanded=True):
     st.markdown(
         """
@@ -226,6 +239,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/lager-aufschaukeln-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Lieferzeit $L$, die Anpassung $\alpha$, das Leitungsgewicht $\beta$ und die Periode $T$ einer Bedarfsschwankung; gesucht ist, wie stark das Lager sie in der Bestellung und im Bestand verstärkt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $i_t$ | Bestand in Periode $t$ minus Soll-Bestand |
+| $u_t$ | Bestellung in Periode $t$ minus Mittelbedarf |
+| $e_t$ | Bedarf in Periode $t$ minus Mittelbedarf |
+| $L$ | Lieferzeit in Perioden |
+| $\alpha$, $\beta$ | Anpassung und Leitungsgewicht der Bestellregel |
+| $T$ | Periode der Schwankung, $\omega = 2\pi/T$ |
+| $H_u$, $H_i$ | Übertragungsfunktion vom Bedarf zur Bestellung und zum Bestand |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/lager-aufschaukeln-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind die Lieferzeit $L$, die Anpassung $\alpha$ und das Leitungsgewicht $\beta$; gesucht ist, wie stark das Lager eine Bedarfsschwankung der Periode $T$ in der Bestellung und im Bestand verstärkt.
